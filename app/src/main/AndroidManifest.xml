@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
     <!-- Needed to see which apps are installed (Android 11+ hides them by default). Never leaves the phone. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <!-- Lets the user grant "usage access" so LiteClean can read each app's cache size (API 26+). Read-only. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <!-- Keep the daily auto-clean job after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Deliberately NO INTERNET permission: a cleaner that can see your files must not be able to send them. -->
@@ -34,6 +36,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".AppsActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|layoutDirection|locale"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".FilesActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|layoutDirection|locale"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
         <!-- Daily auto-clean: runs only while the phone is charging and idle. -->
         <service

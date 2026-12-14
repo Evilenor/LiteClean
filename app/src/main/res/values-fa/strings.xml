@@ -4,19 +4,36 @@
 
     <string name="scanning">در حال اسکن…</string>
     <string name="cleaning">در حال پاکسازی…</string>
-    <string name="can_clean">قابل پاکسازی</string>
+    <string name="working">در حال انجام…</string>
+    <string name="loading">در حال بارگذاری…</string>
+    <string name="can_clean">آشغال پیدا شد</string>
     <string name="nothing">چیزی برای پاک کردن نیست</string>
     <string name="clean_now">پاکسازی کن</string>
+    <string name="clean_fmt">پاکسازی %1$s</string>
+    <string name="scan_again">اسکن دوباره</string>
+    <string name="freed_label">آزاد شد</string>
+    <string name="done_hint">%1$d مورد حذف شد</string>
+    <string name="hero_hint_fmt">حافظه %1$d%% پر است</string>
 
     <string name="storage_title">حافظه</string>
     <string name="storage_fmt">%1$s پر از %2$s · %3$s آزاد</string>
     <string name="ram_title">رم</string>
     <string name="ram_fmt">%1$s پر از %2$s · %3$s آزاد</string>
     <string name="free_ram">آزادسازی رم</string>
-    <string name="keep_list">فهرست استثنا</string>
+    <string name="ram_free_fmt">%1$s آزاد</string>
+    <string name="keep_list">برنامه‌های محافظت‌شده</string>
+    <string name="keep_sub">برنامه‌هایی که آزادسازی رم هرگز نمی‌بندد</string>
     <string name="keep_title">این برنامه‌ها هرگز بسته نشوند</string>
     <string name="done">تأیید</string>
     <string name="cancel">انصراف</string>
+
+    <string name="tools_title">ابزارها</string>
+    <string name="tool_apps">کش برنامه‌ها</string>
+    <string name="apps_count_fmt">%1$d برنامه</string>
+    <string name="tool_big">فایل‌های حجیم</string>
+    <string name="tool_big_sub">ببین چه چیزی جا می‌گیرد</string>
+    <string name="tool_dups">فایل‌های تکراری</string>
+    <string name="tool_dups_sub">یک فایل، چند نسخه</string>
 
     <string name="cat_title">چه چیزی پاک شود</string>
     <string name="cat_syscache">کش برنامه‌ها</string>
@@ -29,6 +46,8 @@
     <string name="cat_log_hint">لاگ‌های قدیمی‌تر از یک روز</string>
     <string name="cat_empty">پوشه‌های خالی</string>
     <string name="cat_empty_hint">باقی‌ماندهٔ برنامه‌های حذف‌شده</string>
+    <string name="cat_leftover">باقی‌ماندهٔ برنامه‌های حذف‌شده</string>
+    <string name="cat_leftover_hint">پوشهٔ برنامه‌هایی که دیگر نیستند · پیش‌فرض خاموش</string>
     <string name="cat_trash">حذف‌شده‌های اخیر</string>
     <string name="cat_trash_hint">سطل زبالهٔ اندروید · فایل‌های خودتان · پیش‌فرض خاموش</string>
     <string name="cat_apk">فایل‌های نصب</string>
@@ -41,14 +60,42 @@
     <string name="last_fmt">آخرین پاکسازی: %1$s آزاد شد · %2$s</string>
 
     <string name="access_title">دسترسی به فایل‌ها</string>
-    <string name="access_msg">برای پیدا کردن فایل‌های موقت و بندانگشتی‌ها، LiteClean به دسترسی فایل نیاز دارد. هیچ چیزی به جایی فرستاده نمی‌شود: برنامه مجوز اینترنت ندارد.</string>
+    <string name="access_msg">برای پیدا کردن فایل‌های موقت، بندانگشتی‌ها و فایل‌های حجیم، LiteClean به دسترسی فایل نیاز دارد. هیچ چیزی به جایی فرستاده نمی‌شود: برنامه مجوز اینترنت ندارد.</string>
     <string name="allow">اجازه</string>
 
     <string name="freed_fmt">%1$s آزاد شد</string>
     <string name="ram_result">رم آزاد شد: %1$s</string>
     <string name="confirm_title">برای همیشه حذف شود؟</string>
-    <string name="confirm_msg">%1$d مورد (%2$s) از دسته‌هایی که تیک زده‌اید برای همیشه حذف می‌شود.</string>
+    <string name="confirm_msg">%1$d مورد (%2$s) از دسته‌هایی که روشن کرده‌اید برای همیشه حذف می‌شود.</string>
+    <string name="confirm_files_msg">%1$d فایل (%2$s) برای همیشه حذف می‌شود.</string>
     <string name="confirm_yes">حذف</string>
+
+    <string name="apps_title">کش برنامه‌ها</string>
+    <string name="apps_total_label">کش همهٔ برنامه‌ها</string>
+    <string name="apps_sub_fmt">در %1$d برنامه</string>
+    <string name="apps_sub_est">آمادهٔ پاکسازی</string>
+    <string name="apps_clean">پاک کردن همهٔ کش‌ها</string>
+    <string name="apps_access_title">دیدن کش هر برنامه</string>
+    <string name="apps_access_msg">«دسترسی به آمار استفاده» را روشن کنید تا LiteClean بتواند حجم هر برنامه را بخواند. هیچ چیزی از گوشی خارج نمی‌شود.</string>
+    <string name="apps_sort_cache">کش</string>
+    <string name="apps_sort_total">حجم کل</string>
+    <string name="apps_none">کشی برای نمایش نیست</string>
+    <string name="apps_row_sub">کل %1$s</string>
+
+    <string name="files_title">فایل‌ها</string>
+    <string name="tab_big">فایل‌های حجیم</string>
+    <string name="tab_dups">تکراری‌ها</string>
+    <string name="min_fmt">%1$d مگابایت</string>
+    <string name="big_hint">حجیم‌ترین فایل‌های گوشی. هرچه لازم ندارید تیک بزنید.</string>
+    <string name="dup_hint">فایل‌هایی با محتوای دقیقاً یکسان. قدیمی‌ترین نسخه نگه داشته می‌شود.</string>
+    <string name="files_scanning_fmt">در حال اسکن… %1$d مورد بررسی شد</string>
+    <string name="files_none">چیزی پیدا نشد</string>
+    <string name="big_summary_fmt">%1$d فایل · %2$s</string>
+    <string name="dup_summary_fmt">%1$d گروه · %2$s قابل آزادسازی</string>
+    <string name="dup_group_fmt">%1$d نسخه · هرکدام %2$s</string>
+    <string name="dup_keep">اصلی (نگه داشته می‌شود)</string>
+    <string name="keep_one">حداقل یک نسخه را نگه دارید</string>
+    <string name="delete_fmt">حذف %1$d · %2$s</string>
 
     <string name="tile_label">پاکسازی سریع</string>
     <string name="tile_busy">در حال پاکسازی…</string>

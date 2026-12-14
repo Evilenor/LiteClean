@@ -10,17 +10,37 @@ import android.widget.Toast
 
 /** Palette. Dark only: easy on the eyes and on old LCD/OLED panels. */
 object P {
-    val BG = 0xFF0E1116.toInt()
-    val SURFACE = 0xFF171B22.toInt()
-    val SURFACE_HI = 0xFF1F252E.toInt()
-    val OUTLINE = 0xFF2B323D.toInt()
-    val TEXT = 0xFFE6EAF0.toInt()
-    val TEXT2 = 0xFF98A2B3.toInt()
-    val ACCENT = 0xFF4C8DF6.toInt()
-    val GOOD = 0xFF2ECC71.toInt()
-    val WARN = 0xFFF5B942.toInt()
-    val DANGER = 0xFFEF5350.toInt()
+    val BG = 0xFF070B12.toInt()
+    val BG2 = 0xFF0D1522.toInt()
+    val SURFACE = 0xFF111926.toInt()
+    val SURFACE_HI = 0xFF1A2434.toInt()
+    val OUTLINE = 0xFF243249.toInt()
+    val TEXT = 0xFFEAF0F8.toInt()
+    val TEXT2 = 0xFF8FA0B8.toInt()
+    val ACCENT = 0xFF22D3EE.toInt()
+    val GREEN = 0xFF34D399.toInt()
+    val BLUE = 0xFF3B82F6.toInt()
+    val VIOLET = 0xFFA78BFA.toInt()
+    val AMBER = 0xFFFBBF24.toInt()
+    val PINK = 0xFFF472B6.toInt()
+    val ORANGE = 0xFFFB923C.toInt()
+    val DANGER = 0xFFF87171.toInt()
+    val DARK = 0xFF04222B.toInt()
     val WHITE = 0xFFFFFFFF.toInt()
+
+    /** [color] with the given alpha (0..255). */
+    fun a(color: Int, alpha: Int): Int = (color and 0x00FFFFFF) or (alpha shl 24)
+
+    /** Linear blend of two colors, t in 0..1. */
+    fun mix(c1: Int, c2: Int, t: Float): Int {
+        val k = t.coerceIn(0f, 1f)
+        fun ch(shift: Int): Int {
+            val x = (c1 shr shift) and 0xFF
+            val y = (c2 shr shift) and 0xFF
+            return (x + (y - x) * k).toInt()
+        }
+        return (ch(24) shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+    }
 }
 
 /** Small UI helpers. */

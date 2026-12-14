@@ -1,8 +1,8 @@
-# LiteClean
+﻿# LiteClean
 
-**Featherweight cleaner for Android.** One tap clears the junk that quietly fills a phone — cache, thumbnails, temporary files, logs, empty folders — and a button frees RAM. A tiny APK, no ads, **no internet permission**, no dependencies. Built for old phones with little storage and memory.
+**Featherweight cleaner for Android.** One tap clears the junk that quietly fills a phone â€” cache, thumbnails, temporary files, logs, empty folders â€” and a button frees RAM. A tiny APK, no ads, **no internet permission**, no dependencies. Built for old phones with little storage and memory.
 
-[Download the latest APK](https://github.com/Evilenor/LiteClean/releases/latest) · [فارسی](README.fa.md)
+[Download the latest APK](https://github.com/Evilenor/LiteClean/releases/latest) Â· [ÙØ§Ø±Ø³ÛŒ](README.fa.md)
 
 ## What it cleans
 
@@ -23,6 +23,12 @@ Safe by design:
 - `Android/` (other apps' private data) is never entered; symbolic links are never followed.
 - Anything that is not on by default asks for confirmation first.
 
+## Tools
+
+- **App cache** — every installed app with its cache and total size (grant "usage access" once, Android 8+).
+- **Large files** — the biggest files on the phone, with size filters.
+- **Duplicates** — files with exactly the same content; the oldest copy is always kept.
+
 ## Free RAM
 
 Asks background apps to release memory and shows the RAM that really became available. System apps, keyboards, launchers, VPN apps, accessibility services, the default phone/SMS apps and your **keep list** are never touched.
@@ -30,7 +36,7 @@ Asks background apps to release memory and shows the RAM that really became avai
 ## Automatic
 
 - **Auto-clean** every 12 hours while the phone is charging and idle (safe items only).
-- **Quick Settings tile** — pull the shade down, tap, done (junk + RAM).
+- **Quick Settings tile** â€” pull the shade down, tap, done (junk + RAM).
 
 ## What Android does not allow
 
@@ -38,11 +44,11 @@ Android does not let a normal app delete other apps' private cache folders direc
 
 ## Privacy
 
-No internet permission — a cleaner that can see your files must not be able to send them. See [docs/SECURITY.md](docs/SECURITY.md).
+No internet permission â€” a cleaner that can see your files must not be able to send them. See [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Requirements
 
-Android 5.0+ (API 21). Cleaning other apps' cache needs Android 8.0+. On Android 11+ allow "All files access" when asked; on Android 6–10 allow storage permission.
+Android 5.0+ (API 21). Cleaning other apps' cache needs Android 8.0+. On Android 11+ allow "All files access" when asked; on Android 6â€“10 allow storage permission.
 
 ## Build
 
@@ -50,4 +56,4 @@ Built, tested, signed and released by GitHub Actions (`Build & Release`). A rele
 
 ## License
 
-Proprietary, free to use — see [LICENSE](LICENSE). Support: https://the-evilenor.vercel.app/support
+Proprietary, free to use â€” see [LICENSE](LICENSE). Support: https://the-evilenor.vercel.app/support

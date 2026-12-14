@@ -2,11 +2,15 @@
 package com.evilenor.clean
 
 import android.Manifest
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.StatFs
+import android.provider.Settings
 import java.io.File
 import java.io.IOException
 
@@ -83,6 +87,24 @@ object Fs {
     }
 
     private fun dataStat(): StatFs = StatFs(Environment.getDataDirectory().path)
+
+    /** Opens the system screen (Android 11+) or the permission dialog (Android 6 to 10) for file access. */
+    fun requestAccess(a: Activity) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            try {
+                a.startActivity(
+                    Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${a.packageName}"))
+                )
+            } catch (_: Exception) {
+                a.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
+            }
+        } else if (Build.VERSION.SDK_INT >= 23) {
+            a.requestPermissions(
+                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                1,
+            )
+        }
+    }
 
     fun totalBytes(): Long = dataStat().totalBytes
 

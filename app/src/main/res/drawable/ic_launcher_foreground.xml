@@ -4,18 +4,26 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Gauge ring, open at the top-left: storage being freed. -->
+    <!-- Faint full ring: the whole storage. -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M54,28A26,26 0 1,1 28,54"
-        android:strokeColor="#4C8DF6"
+        android:pathData="M54,26A28,28 0 1,1 53.99,26"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5" />
+    <!-- Bright arc: the part that gets cleaned. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26A28,28 0 1,1 26,54"
+        android:strokeColor="#22D3EE"
         android:strokeLineCap="round"
-        android:strokeWidth="7" />
-    <!-- Sparkle: clean. -->
+        android:strokeWidth="6" />
+    <!-- Big sparkle: clean. -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,40L58,50L68,54L58,58L54,68L50,58L40,54L50,50Z" />
+        android:pathData="M54,37Q55.6,52.4 71,54Q55.6,55.6 54,71Q52.4,55.6 37,54Q52.4,52.4 54,37Z" />
+    <!-- Small sparkle. -->
     <path
-        android:fillColor="#2ECC71"
-        android:pathData="M70,34a4,4 0 1,0 0.01,0Z" />
+        android:fillColor="#34D399"
+        android:pathData="M76,30Q76.6,34.4 81,35Q76.6,35.6 76,40Q75.4,35.6 71,35Q75.4,34.4 76,30Z" />
 </vector>
