@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">پاک‌کنندهٔ فوق‌سبک</string>
+
+    <string name="scanning">در حال اسکن…</string>
+    <string name="cleaning">در حال پاکسازی…</string>
+    <string name="can_clean">قابل پاکسازی</string>
+    <string name="nothing">چیزی برای پاک کردن نیست</string>
+    <string name="clean_now">پاکسازی کن</string>
+
+    <string name="storage_title">حافظه</string>
+    <string name="storage_fmt">%1$s پر از %2$s · %3$s آزاد</string>
+    <string name="ram_title">رم</string>
+    <string name="ram_fmt">%1$s پر از %2$s · %3$s آزاد</string>
+    <string name="free_ram">آزادسازی رم</string>
+    <string name="keep_list">فهرست استثنا</string>
+    <string name="keep_title">این برنامه‌ها هرگز بسته نشوند</string>
+    <string name="done">تأیید</string>
+    <string name="cancel">انصراف</string>
+
+    <string name="cat_title">چه چیزی پاک شود</string>
+    <string name="cat_syscache">کش برنامه‌ها</string>
+    <string name="cat_syscache_hint">کش همهٔ برنامه‌ها · خودش دوباره ساخته می‌شود</string>
+    <string name="cat_cachedir">بندانگشتی‌ها و کش‌های پنهان</string>
+    <string name="cat_cachedir_hint">خودش دوباره ساخته می‌شود</string>
+    <string name="cat_temp">فایل‌های موقت و ناتمام</string>
+    <string name="cat_temp_hint">tmp و دانلودهای نیمه‌کاره · قدیمی‌تر از یک روز</string>
+    <string name="cat_log">فایل‌های لاگ</string>
+    <string name="cat_log_hint">لاگ‌های قدیمی‌تر از یک روز</string>
+    <string name="cat_empty">پوشه‌های خالی</string>
+    <string name="cat_empty_hint">باقی‌ماندهٔ برنامه‌های حذف‌شده</string>
+    <string name="cat_trash">حذف‌شده‌های اخیر</string>
+    <string name="cat_trash_hint">سطل زبالهٔ اندروید · فایل‌های خودتان · پیش‌فرض خاموش</string>
+    <string name="cat_apk">فایل‌های نصب</string>
+    <string name="cat_apk_hint">بسته‌های apk · پیش‌فرض خاموش</string>
+    <string name="n_folders">%1$d پوشه</string>
+
+    <string name="auto_title">پاکسازی خودکار</string>
+    <string name="auto_sub">هر ۱۲ ساعت، هنگام شارژ و بیکاری · فقط موارد امن</string>
+    <string name="never">هنوز پاکسازی نشده</string>
+    <string name="last_fmt">آخرین پاکسازی: %1$s آزاد شد · %2$s</string>
+
+    <string name="access_title">دسترسی به فایل‌ها</string>
+    <string name="access_msg">برای پیدا کردن فایل‌های موقت و بندانگشتی‌ها، LiteClean به دسترسی فایل نیاز دارد. هیچ چیزی به جایی فرستاده نمی‌شود: برنامه مجوز اینترنت ندارد.</string>
+    <string name="allow">اجازه</string>
+
+    <string name="freed_fmt">%1$s آزاد شد</string>
+    <string name="ram_result">رم آزاد شد: %1$s</string>
+    <string name="confirm_title">برای همیشه حذف شود؟</string>
+    <string name="confirm_msg">%1$d مورد (%2$s) از دسته‌هایی که تیک زده‌اید برای همیشه حذف می‌شود.</string>
+    <string name="confirm_yes">حذف</string>
+
+    <string name="tile_label">پاکسازی سریع</string>
+    <string name="tile_busy">در حال پاکسازی…</string>
+    <string name="tile_done">%1$s حافظه · %2$s رم آزاد شد</string>
+    <string name="tile_fail">پاکسازی ناموفق بود</string>
+</resources>

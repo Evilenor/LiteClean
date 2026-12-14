@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LiteClean</string>
+    <string name="tagline">Featherweight cleaner</string>
+
+    <string name="scanning">Scanning…</string>
+    <string name="cleaning">Cleaning…</string>
+    <string name="can_clean">can be cleaned</string>
+    <string name="nothing">Nothing to clean</string>
+    <string name="clean_now">Clean now</string>
+
+    <string name="storage_title">Storage</string>
+    <string name="storage_fmt">%1$s used of %2$s · %3$s free</string>
+    <string name="ram_title">Memory (RAM)</string>
+    <string name="ram_fmt">%1$s used of %2$s · %3$s free</string>
+    <string name="free_ram">Free RAM</string>
+    <string name="keep_list">Keep list</string>
+    <string name="keep_title">Never close these apps</string>
+    <string name="done">Done</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="cat_title">What to clean</string>
+    <string name="cat_syscache">Apps\' cache</string>
+    <string name="cat_syscache_hint">Cache of every app · rebuilds itself</string>
+    <string name="cat_cachedir">Thumbnails &amp; hidden caches</string>
+    <string name="cat_cachedir_hint">Rebuilds itself</string>
+    <string name="cat_temp">Temporary &amp; unfinished files</string>
+    <string name="cat_temp_hint">.tmp and stalled downloads · older than a day</string>
+    <string name="cat_log">Log files</string>
+    <string name="cat_log_hint">.log files older than a day</string>
+    <string name="cat_empty">Empty folders</string>
+    <string name="cat_empty_hint">Left behind by removed apps</string>
+    <string name="cat_trash">Recently deleted</string>
+    <string name="cat_trash_hint">Android trash · your files · off by default</string>
+    <string name="cat_apk">Installer files</string>
+    <string name="cat_apk_hint">.apk packages · off by default</string>
+    <string name="n_folders">%1$d folders</string>
+
+    <string name="auto_title">Auto-clean</string>
+    <string name="auto_sub">Every 12 hours while charging and idle · safe items only</string>
+    <string name="never">Not cleaned yet</string>
+    <string name="last_fmt">Last clean: %1$s freed · %2$s</string>
+
+    <string name="access_title">Allow file access</string>
+    <string name="access_msg">To find temporary files and thumbnails in your storage, LiteClean needs file access. Nothing is sent anywhere: the app has no internet permission.</string>
+    <string name="allow">Allow</string>
+
+    <string name="freed_fmt">Freed %1$s</string>
+    <string name="ram_result">RAM freed: %1$s</string>
+    <string name="confirm_title">Delete permanently?</string>
+    <string name="confirm_msg">%1$d items (%2$s) from the categories you ticked will be deleted for good.</string>
+    <string name="confirm_yes">Delete</string>
+
+    <string name="tile_label">Quick clean</string>
+    <string name="tile_busy">Cleaning…</string>
+    <string name="tile_done">Freed %1$s storage · %2$s RAM</string>
+    <string name="tile_fail">Clean failed</string>
+</resources>
