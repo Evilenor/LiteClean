@@ -8,3 +8,8 @@ dist/
 captures/
 .externalNativeBuild/
 .cxx/
+
+build-log.txt
+dist/screen*.png
+dist/apps*.png
+dist/files*.png
