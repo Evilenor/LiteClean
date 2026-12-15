@@ -15,7 +15,14 @@
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <!-- Keep the daily auto-clean job after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Deliberately NO INTERNET permission: a cleaner that can see your files must not be able to send them. -->
+    <!--
+        Update check, same as LiteDocs and LiteQR: the only two requests the app ever makes are the GitHub release check
+        and the download of the APK. Both are HTTPS to GitHub only, and an APK without a matching SHA-256 is never installed.
+        Nothing from the phone is sent. "Check for updates automatically" in Settings switches the silent check off.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Hands the downloaded, verified update to Android's package installer (Android asks once for the right). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="false"
@@ -100,5 +107,12 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- Gives the package installer read-only access to the downloaded update APK, nothing else. -->
+        <provider
+            android:name=".UpdateProvider"
+            android:authorities="com.evilenor.clean.update"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

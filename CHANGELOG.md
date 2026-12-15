@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+Updates and support, like LiteDocs and LiteQR.
+
+- Automatic update check: when the app opens, LiteClean looks for a newer release on GitHub, downloads it in the background, verifies its SHA-256 and package identity, and shows an "Install" bar on the home screen. One tap hands it to Android's installer.
+- Settings: "Check for updates automatically" switch, a "Check for updates" row that shows the current state, and the version line.
+- Donate card on the home screen (with a softly beating heart) and a "Support LiteClean" row in Settings. Both open the same support page as the other Lite apps.
+- Safety of the updater: HTTPS to GitHub only (github.com, api.github.com, githubusercontent.com), redirects anywhere else are refused, 20 MB size limit, nothing from the phone is sent, and an APK whose checksum does not match is never installed.
+- The app now declares the INTERNET permission (for the update check and download only) and REQUEST_INSTALL_PACKAGES (to hand the verified APK to Android). The automatic check can be switched off in Settings.
+- APK size budget in CI raised from 150 KB to 175 KB.
+
 ## 1.2.0
 
 The Noir redesign.

@@ -98,8 +98,8 @@ jobs:
           cat LiteClean.apk.sha256
           stat --printf='APK size: %s bytes\n' LiteClean.apk
           size="$(stat -c %s LiteClean.apk)"
-          if [ "$size" -gt 153600 ]; then
-            echo "APK size $size bytes exceeds the 150 KB budget" >&2
+          if [ "$size" -gt 179200 ]; then
+            echo "APK size $size bytes exceeds the 175 KB budget" >&2
             exit 1
           fi
 

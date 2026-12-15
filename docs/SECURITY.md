@@ -1,7 +1,10 @@
 ﻿# Security
 
-- **No internet permission.** LiteClean can read your storage to find junk, so it is built so that it cannot send anything anywhere. There is no network code, no analytics, no accounts.
+- **Internet is used for updates only.** LiteClean can read your storage to find junk, so its network use is kept as small as possible: one request to GitHub's release API to see whether a newer version exists, and the download of that release's APK. Both are HTTPS and only to `github.com`, `api.github.com` and `*.githubusercontent.com`; a redirect to any other host is refused. Nothing from your phone (no file names, app list or identifiers) is sent. There is no analytics and there are no accounts. "Check for updates automatically" in Settings switches the silent check off.
+- **Updates are verified.** The downloaded APK is limited to 20 MB, checked against the SHA-256 published with the release (a download with no checksum is refused), and its package name must match the installed app and its version must be newer. Anything else is deleted and never offered for install. Installing always goes through Android's own installer, with your tap, and Android itself refuses an update that is not signed with the same key as the installed app. Release builds are checked in CI to be signed with the same key as the previous release.
 - Permissions and why:
+  - `INTERNET`: the update check and download described above, nothing else.
+  - `REQUEST_INSTALL_PACKAGES`: lets LiteClean hand the verified update to Android's installer. Android asks you once to allow it.
   - `MANAGE_EXTERNAL_STORAGE` (Android 11+) / `READ`+`WRITE_EXTERNAL_STORAGE` (Android 6-10): find and remove temporary files, thumbnails, logs and empty folders in shared storage.
   - `KILL_BACKGROUND_PROCESSES`: the Free RAM button asks background apps to release memory.
   - `QUERY_ALL_PACKAGES`: to know which apps are installed (for Free RAM and the keep list). The list never leaves the phone.

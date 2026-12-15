@@ -3,7 +3,7 @@ package com.evilenor.clean
 
 import android.content.Context
 
-/** Tiny settings store (private SharedPreferences, never uploaded: the app has no internet permission). */
+/** Tiny settings store (private SharedPreferences, never uploaded). */
 class Prefs(ctx: Context) {
     private val sp = ctx.applicationContext.getSharedPreferences("liteclean", Context.MODE_PRIVATE)
 
@@ -11,6 +11,11 @@ class Prefs(ctx: Context) {
     var auto: Boolean
         get() = sp.getBoolean("auto", true)
         set(v) = sp.edit().putBoolean("auto", v).apply()
+
+    /** Look for a newer LiteClean on GitHub when the app opens (one tiny request). On by default. */
+    var autoUpdate: Boolean
+        get() = sp.getBoolean("auto_update", true)
+        set(v) = sp.edit().putBoolean("auto_update", v).apply()
 
     /** Packages that Free RAM must never touch. */
     var keep: Set<String>

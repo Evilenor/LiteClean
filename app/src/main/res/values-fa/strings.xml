@@ -221,4 +221,29 @@
     <string name="ignore_yes">نادیده بگیر</string>
     <string name="ignore_done">انجام شد — دیگر نمایش داده نمی‌شود.</string>
     <string name="review_done_fmt">%1$s آزاد شد</string>
+    <!-- Updates and support -->
+    <string name="ok">باشه</string>
+    <string name="check_update">بررسی به‌روزرسانی</string>
+    <string name="update_auto_title">بررسی خودکار به‌روزرسانی</string>
+    <string name="update_auto_sub">هنگام باز شدن برنامه، یک درخواست کوچک به GitHub</string>
+    <string name="update_current_fmt">شما نسخه %1$s را دارید</string>
+    <string name="update_available">به‌روزرسانی جدید · نسخه %1$s</string>
+    <string name="update">به‌روزرسانی</string>
+    <string name="update_install">نصب</string>
+    <string name="update_downloading">در حال دانلود به‌روزرسانی… %1$d%%</string>
+    <string name="update_ready">نسخه %1$s آماده نصب است</string>
+    <string name="update_up_to_date">برنامه شما به‌روز است (نسخه %1$s)</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی ممکن نشد</string>
+    <string name="update_failed">دانلود به‌روزرسانی ناموفق بود</string>
+    <string name="update_install_failed">نصب‌کننده باز نشد</string>
+    <string name="update_allow">اجازه نصب از LiteClean را بدهید و برگردید؛ نصب ادامه پیدا می‌کند</string>
+    <string name="update_cancel">لغو</string>
+    <string name="whats_new">تازه‌های نسخه %1$s</string>
+    <string name="update_sub_notes">برای دیدن تازه‌ها بزنید</string>
+    <string name="update_sub_verified">پیش از نصب با SHA-256 بررسی می‌شود</string>
+    <string name="update_sub_retry">برای تلاش دوباره، «به‌روزرسانی» را بزنید</string>
+    <string name="donate_title">حمایت از LiteClean</string>
+    <string name="donate_sub">رایگان، بدون تبلیغ و کم‌حجم. حمایت شما همین‌طور نگهش می‌دارد.</string>
+    <string name="donate_button">حمایت</string>
+    <string name="donate_settings_sub">صفحهٔ حمایت در مرورگر باز می‌شود</string>
 </resources>

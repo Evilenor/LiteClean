@@ -18,6 +18,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
+import com.evilenor.clean.update.Updater
 
 /** Looks and behaviour in one place. Every change is saved at once; looks apply by rebuilding the screen. */
 class SettingsActivity : Activity() {
@@ -25,24 +26,50 @@ class SettingsActivity : Activity() {
     private lateinit var k: Kit
     private val ui = Handler(Looper.getMainLooper())
     private var botOn = false
+    private lateinit var updater: UpdateController
+    private var checkSub: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
         k = Kit(this)
         Ui.edgeToEdge(this)
+        updater = UpdateController(this) { renderUpdate(it) }
         setContentView(build())
     }
 
     override fun onResume() {
         super.onResume()
         // Back from Accessibility settings: show the new on/off state.
-        if (CacheBot.enabled(this) != botOn) recreate()
+        if (CacheBot.enabled(this) != botOn) {
+            recreate()
+            return
+        }
+        updater.resume()
+        renderUpdate(updater.state)
+    }
+
+    override fun onPause() {
+        updater.pause()
+        super.onPause()
     }
 
     override fun onDestroy() {
+        updater.destroy()
         ui.removeCallbacksAndMessages(null)
         super.onDestroy()
+    }
+
+    /** The "Check for updates" row doubles as the status line: up to date, available, downloading, ready. */
+    private fun renderUpdate(s: UpdateController.State) {
+        val v = s.info?.version ?: ""
+        checkSub?.text = when (s.step) {
+            UpdateController.Step.NONE -> getString(R.string.update_current_fmt, Updater.installedVersion(this))
+            UpdateController.Step.AVAILABLE -> getString(R.string.update_available, v)
+            UpdateController.Step.DOWNLOADING -> getString(R.string.update_downloading, s.pct)
+            UpdateController.Step.READY -> getString(R.string.update_ready, v)
+            UpdateController.Step.FAILED -> getString(R.string.update_failed)
+        }
     }
 
     private fun groundNames(): Array<CharSequence> = arrayOf(
@@ -238,13 +265,17 @@ class SettingsActivity : Activity() {
 
         // About
         col.addView(Noir.label(this, getString(R.string.sec_about)))
-        val version = try {
-            packageManager.getPackageInfo(packageName, 0).versionName ?: ""
-        } catch (_: Exception) {
-            ""
+        val aboutRow = Noir.row(this, R.drawable.i_shield, Tone.CYAN, UpdateBar.versionLine(this), getString(R.string.about_sub), null, null)
+        val autoUpdateRow = toggleRow(R.drawable.i_sparkle, Tone.BLUE, R.string.update_auto_title, R.string.update_auto_sub, prefs.autoUpdate) {
+            prefs.autoUpdate = it
+            if (it) updater.resume() else updater.pause()
         }
-        val aboutRow = Noir.row(this, R.drawable.i_shield, Tone.CYAN, getString(R.string.app_name) + " " + version, getString(R.string.about_sub), null, null)
-        col.addView(Noir.group(this, listOf(aboutRow)))
+        val checkRow = Noir.row(this, R.drawable.i_refresh, Tone.CYAN, getString(R.string.check_update), getString(R.string.update_current_fmt, Updater.installedVersion(this)), null) {
+            if (updater.state.step == UpdateController.Step.NONE) updater.check(true) else updater.click()
+        }
+        checkSub = (checkRow.getChildAt(1) as LinearLayout).getChildAt(1) as TextView
+        val supportRow = Noir.row(this, R.drawable.i_heart, Tone.ROSE, getString(R.string.donate_title), getString(R.string.donate_settings_sub), null) { Support.open(this) }
+        col.addView(Noir.group(this, listOf(aboutRow, autoUpdateRow, checkRow, supportRow)))
 
         Ui.padForBars(frame)
         return frame

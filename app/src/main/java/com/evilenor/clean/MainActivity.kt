@@ -30,6 +30,8 @@ class MainActivity : Activity() {
     private lateinit var k: Kit
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var sig: String
+    private lateinit var updater: UpdateController
+    private lateinit var updateBar: UpdateBar
 
     private class Tile(val view: NoirCard, val value: TextView, val sub: TextView)
 
@@ -75,6 +77,8 @@ class MainActivity : Activity() {
         k = Kit(this)
         Ui.edgeToEdge(this)
         sig = Theme.signature(this)
+        updateBar = UpdateBar(this) { updater }
+        updater = UpdateController(this) { updateBar.render(it) }
         setContentView(build())
         AutoCleanService.apply(this, prefs.auto)
         showSnapshot()
@@ -102,6 +106,8 @@ class MainActivity : Activity() {
             recreate()
             return
         }
+        // Updates: show a known one at once and look for a newer one in the background (Settings can switch that off).
+        updater.resume()
         if (setupOpen) return
         usageCard.visibility = if (Build.VERSION.SDK_INT >= 26 && !Apps.hasUsageAccess(this)) View.VISIBLE else View.GONE
         if (busy || CacheBot.running) return
@@ -116,7 +122,13 @@ class MainActivity : Activity() {
         if (ReviewStore.consumeDirty() || report == null || cacheBefore >= 0L || Fs.hasFileAccess(this) != hadAccess) refresh() else stats()
     }
 
+    override fun onPause() {
+        updater.pause()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        updater.destroy()
         ui.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
@@ -313,6 +325,9 @@ class MainActivity : Activity() {
         head.addView(safe)
         col.addView(head)
 
+        // A newer LiteClean on GitHub: hidden until one is found, then Update / progress / Install.
+        col.addView(updateBar.view, LinearLayout.LayoutParams(k.match, k.wrap).apply { topMargin = k.dp(14) })
+
         // Hero
         hero = NoirHero(this)
         hero.onButton = { onClean() }
@@ -371,6 +386,9 @@ class MainActivity : Activity() {
         auto.sub.text = getString(R.string.auto_sub)
         grid.addTile(auto.view, 2, 1)
         col.addView(grid, LinearLayout.LayoutParams(k.match, k.wrap))
+
+        // Support: free, ad-free and tiny; a donation keeps it that way.
+        col.addView(Support.donateCard(this), LinearLayout.LayoutParams(k.match, k.wrap).apply { topMargin = k.dp(14) })
 
         lastTxt = k.text("", 12f, P.TEXT3).apply {
             gravity = Gravity.CENTER_HORIZONTAL

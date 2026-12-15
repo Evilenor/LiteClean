@@ -222,4 +222,29 @@
     <string name="ignore_yes">Ignore</string>
     <string name="ignore_done">Done — ignored.</string>
     <string name="review_done_fmt">Freed %1$s</string>
+    <!-- Updates and support -->
+    <string name="ok">OK</string>
+    <string name="check_update">Check for updates</string>
+    <string name="update_auto_title">Check for updates automatically</string>
+    <string name="update_auto_sub">One small request to GitHub when the app opens</string>
+    <string name="update_current_fmt">You’re on v%1$s</string>
+    <string name="update_available">Update available · v%1$s</string>
+    <string name="update">Update</string>
+    <string name="update_install">Install</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_ready">v%1$s is ready to install</string>
+    <string name="update_up_to_date">You’re up to date (v%1$s)</string>
+    <string name="update_check_failed">Couldn’t check for updates</string>
+    <string name="update_failed">Update download failed</string>
+    <string name="update_install_failed">Couldn’t open the installer</string>
+    <string name="update_allow">Allow installs from LiteClean, then come back and the install continues</string>
+    <string name="update_cancel">Cancel</string>
+    <string name="whats_new">What’s new in v%1$s</string>
+    <string name="update_sub_notes">Tap for what’s new</string>
+    <string name="update_sub_verified">Checked with SHA-256 before it installs</string>
+    <string name="update_sub_retry">Tap Update to try again</string>
+    <string name="donate_title">Support LiteClean</string>
+    <string name="donate_sub">Free, ad-free and tiny. A donation keeps it that way.</string>
+    <string name="donate_button">Donate</string>
+    <string name="donate_settings_sub">Opens the support page in your browser</string>
 </resources>

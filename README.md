@@ -1,6 +1,6 @@
 # LiteClean
 
-**Featherweight cleaner for Android.** One tap clears the junk that quietly fills a phone â€” cache, thumbnails, temporary files, logs, empty folders â€” and a button frees RAM. A tiny APK, no ads, **no internet permission**, no dependencies. Built for old phones with little storage and memory.
+**Featherweight cleaner for Android.** One tap clears the junk that quietly fills a phone â€” cache, thumbnails, temporary files, logs, empty folders â€” and a button frees RAM. A tiny APK, no ads, no analytics, no dependencies, and **internet only for the optional update check**. Built for old phones with little storage and memory.
 
 [Download the latest APK](https://github.com/Evilenor/LiteClean/releases/latest) Â· [ÙØ§Ø±Ø³ÛŒ](README.fa.md)
 
@@ -44,7 +44,7 @@ Android does not let a normal app delete other apps' private cache folders direc
 
 ## Privacy
 
-No internet permission â€” a cleaner that can see your files must not be able to send them. See [docs/SECURITY.md](docs/SECURITY.md).
+Internet is used only for the optional update check: HTTPS to GitHub, nothing from your phone is sent, and a download that does not match its SHA-256 is never installed. You can switch the check off in Settings. See [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Requirements
 
