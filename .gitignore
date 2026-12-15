@@ -13,3 +13,5 @@ build-log.txt
 dist/screen*.png
 dist/apps*.png
 dist/files*.png
+.ref/
+.kotlin/

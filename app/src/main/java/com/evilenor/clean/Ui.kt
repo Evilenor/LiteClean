@@ -6,26 +6,35 @@ import android.content.Context
 import android.os.Build
 import android.view.View
 import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.widget.Toast
 
-/** Palette. Dark only: easy on the eyes and on old LCD/OLED panels. */
+/**
+ * Live palette. Every screen reads these at draw/build time, so [Theme.apply] retints the whole app:
+ * light, dark, AMOLED and six accent palettes, with no per-screen code.
+ */
 object P {
-    val BG = 0xFF070B12.toInt()
-    val BG2 = 0xFF0D1522.toInt()
-    val SURFACE = 0xFF111926.toInt()
-    val SURFACE_HI = 0xFF1A2434.toInt()
-    val OUTLINE = 0xFF243249.toInt()
-    val TEXT = 0xFFEAF0F8.toInt()
-    val TEXT2 = 0xFF8FA0B8.toInt()
-    val ACCENT = 0xFF22D3EE.toInt()
-    val GREEN = 0xFF34D399.toInt()
-    val BLUE = 0xFF3B82F6.toInt()
-    val VIOLET = 0xFFA78BFA.toInt()
-    val AMBER = 0xFFFBBF24.toInt()
-    val PINK = 0xFFF472B6.toInt()
-    val ORANGE = 0xFFFB923C.toInt()
-    val DANGER = 0xFFF87171.toInt()
-    val DARK = 0xFF04222B.toInt()
+    var BG = 0xFF080D0B.toInt()
+    var BG2 = 0xFF0E1512.toInt()
+    var SURFACE = 0xFF111916.toInt()
+    var SURFACE_HI = 0xFF1A2420.toInt()
+    var OUTLINE = 0xFF2B3833.toInt()
+    var TEXT = 0xFFE9F3EF.toInt()
+    var TEXT2 = 0xFF97ADA5.toInt()
+    var ACCENT = 0xFFC7F24E.toInt()
+    var TEXT3 = 0xFF5C5C58.toInt()
+    var LINE = 0xFF1A1A1A.toInt()
+    var RAISED3 = 0xFF1F1F1F.toInt()
+    var GREEN = 0xFF7BE495.toInt()
+    var BLUE = 0xFF7FB2FF.toInt()
+    var VIOLET = 0xFFB9A8FF.toInt()
+    var AMBER = 0xFFF2C14E.toInt()
+    var PINK = 0xFFFF8FBF.toInt()
+    var ORANGE = 0xFFFF9B6B.toInt()
+    var DANGER = 0xFFFF8A80.toInt()
+
+    /** Text/icon colour that sits on top of [ACCENT]. */
+    var DARK = 0xFF00281B.toInt()
     val WHITE = 0xFFFFFFFF.toInt()
 
     /** [color] with the given alpha (0..255). */
@@ -50,16 +59,31 @@ object Ui {
 
     fun toast(ctx: Context, text: String) = Toast.makeText(ctx, text, Toast.LENGTH_SHORT).show()
 
-    /** Lets the layout draw behind the status and navigation bars (edge-to-edge on every Android version). */
+    /**
+     * Applies the theme and lets the layout draw behind the status and navigation bars
+     * (edge-to-edge on every Android version). Call from onCreate, before building views.
+     */
     @Suppress("DEPRECATION")
     fun edgeToEdge(activity: Activity) {
+        Theme.apply(activity)
         val w = activity.window
+        var flags = 0
         if (Build.VERSION.SDK_INT >= 30) {
             w.setDecorFitsSystemWindows(false)
+            // Android 11 throws if the controller is asked for before the decor view exists; reading decorView creates it.
+            w.decorView
+            val c = w.insetsController
+            if (c != null) {
+                val m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                c.setSystemBarsAppearance(if (Theme.dark) 0 else m, m)
+            }
         } else {
-            w.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            if (!Theme.dark) {
+                if (Build.VERSION.SDK_INT >= 23) flags = flags or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                if (Build.VERSION.SDK_INT >= 26) flags = flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            }
+            w.decorView.systemUiVisibility = flags
         }
     }
 

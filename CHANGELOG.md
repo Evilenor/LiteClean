@@ -1,5 +1,17 @@
-﻿# Changelog
+# Changelog
 
+## 1.2.0
+
+The Noir redesign.
+
+- New home: one hero with a single big number, a split-flap status board and one button, then the findings list and a Bento grid of live tiles (storage with a segment bar, memory, app cache, large files, duplicates, auto-clean).
+- Floating dock for Home, Apps, Files and Settings.
+- Review screen for every category: untick what must stay, and press and hold an item to ignore it forever. Safe categories start ticked; risky ones start empty and ask first.
+- App-cache auto-clean (opt-in): with the Accessibility switch on, LiteClean presses the real "Clear cache" button in Settings for each app, a few seconds each. It only ever touches Settings, only that exact button, and stops by itself if a screen looks unfamiliar. Android's own "clear cached data" prompt is the fallback, and unticked or protected apps are always skipped.
+- Settings: three near-black grounds (Black, Carbon, Ink), eight accent colours, a corner-radius slider, glow strength, the split-flap board, starfield motif, mono numbers, press animation and haptics, dock labels, auto-clean and the protected-apps list.
+- The last scan shows instantly while a fresh scan runs in the background.
+- Fixed a start-up crash risk on Android 11 when drawing edge to edge.
+- Still no internet permission, no ads and no dependencies. English and Persian.
 ## 1.1.0
 
 A new look and deeper scanning.

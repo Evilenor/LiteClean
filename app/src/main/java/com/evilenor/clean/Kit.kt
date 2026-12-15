@@ -14,22 +14,22 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 
-/** A rounded button: gradient when [primary], flat otherwise. [label] can be changed at any time. */
-class PillButton(ctx: Context, text: CharSequence, iconRes: Int, primary: Boolean) : LinearLayout(ctx) {
+/** A fully rounded button: accent fill when [primary], quiet bordered fill otherwise. [label] can be changed at any time. */
+class PillButton(ctx: Context, text: CharSequence, iconRes: Int, primary: Boolean, radiusDp: Float = 18f) : LinearLayout(ctx) {
     val label = TextView(ctx)
-    private val fg = if (primary) P.DARK else P.ACCENT
+    private val fg = if (primary) P.DARK else P.TEXT
 
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER
-        val r = Ui.dp(ctx, 16f).toFloat()
+        val r = Ui.dp(ctx, maxOf(radiusDp, 28f)).toFloat()
         background = if (primary) {
-            GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(P.ACCENT, P.GREEN)).apply { cornerRadius = r }
-        } else {
             GradientDrawable().apply {
-                setColor(P.SURFACE_HI)
+                setColor(P.ACCENT)
                 cornerRadius = r
             }
+        } else {
+            Noir.card(ctx, P.RAISED3, P.OUTLINE, r)
         }
         if (iconRes != 0) {
             val ic = ImageView(ctx)
@@ -77,10 +77,10 @@ class Kit(val ctx: Context) {
         gravity = Gravity.CENTER_VERTICAL
     }
 
-    /** Elevated-looking surface: soft fill and a hairline border. */
+    /** Bordered surface: raised fill and a hairline. */
     fun card(): LinearLayout = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
-        background = round(P.SURFACE, 20f, 1, P.a(P.WHITE, 0x10))
+        background = Noir.card(ctx, P.SURFACE, P.LINE, Theme.row(ctx))
         setPaddingRelative(dp(16), dp(14), dp(16), dp(14))
         layoutParams = LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(12) }
     }
@@ -115,7 +115,7 @@ class Kit(val ctx: Context) {
     fun topBar(title: CharSequence, onBack: () -> Unit): View {
         val bar = row()
         val back = FrameLayout(ctx).apply {
-            background = round(P.SURFACE, 14f)
+            background = Noir.card(ctx, P.SURFACE, P.LINE, Theme.small(ctx))
             addView(
                 ImageView(ctx).apply {
                     setImageResource(R.drawable.i_back)
@@ -130,7 +130,7 @@ class Kit(val ctx: Context) {
             press(this)
         }
         bar.addView(back, LinearLayout.LayoutParams(dp(42), dp(42)))
-        bar.addView(text(title, 20f, P.TEXT, true), LinearLayout.LayoutParams(wrap, wrap).apply { marginStart = dp(12) })
+        bar.addView(text(title, 22f, P.TEXT, true).apply { typeface = Noir.display(); letterSpacing = -0.02f }, LinearLayout.LayoutParams(wrap, wrap).apply { marginStart = dp(12) })
         return bar
     }
 

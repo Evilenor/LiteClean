@@ -1,4 +1,4 @@
-﻿
+
 // Copyright (c) 2026 Evilenor. All rights reserved. See LICENSE.
 plugins {
     id("com.android.application")
@@ -17,8 +17,8 @@ android {
         applicationId = "com.evilenor.clean"
         minSdk = 21
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     signingConfigs {

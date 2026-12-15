@@ -1,4 +1,4 @@
-﻿# LiteClean
+# LiteClean
 
 **Featherweight cleaner for Android.** One tap clears the junk that quietly fills a phone â€” cache, thumbnails, temporary files, logs, empty folders â€” and a button frees RAM. A tiny APK, no ads, **no internet permission**, no dependencies. Built for old phones with little storage and memory.
 
@@ -40,7 +40,7 @@ Asks background apps to release memory and shows the RAM that really became avai
 
 ## What Android does not allow
 
-Android does not let a normal app delete other apps' private cache folders directly (and since Android 11 `Android/data` is closed even with all-files access). LiteClean uses the one official route that works without root: it asks the system to allocate space, and the system drops cache to make room. How much that frees is decided by Android, and LiteClean shows only what really became free. For deeper cleaning you would need root or Shizuku-style access, which LiteClean deliberately does not require.
+Android does not let a normal app delete other apps' private cache folders directly (and since Android 11 `Android/data` is closed even with all-files access). LiteClean uses the official routes that work without root: it asks the system to allocate space and the system drops cache to make room; it can open Android's own "clear cached data" prompt (one tap clears every app); and, if you switch it on, an Accessibility auto-clean presses the real "Clear cache" button in Settings for each app. It only ever presses that one button, only inside Settings, and stops by itself if a screen looks unfamiliar. Cache only — app data is never touched. How much each route frees is decided by Android, and LiteClean shows only what really became free. For deeper cleaning you would need root or Shizuku-style access, which LiteClean deliberately does not require.
 
 ## Privacy
 

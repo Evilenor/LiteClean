@@ -8,6 +8,7 @@ import android.os.Environment
 import android.os.StatFs
 import android.os.SystemClock
 import android.os.storage.StorageManager
+import android.util.Log
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -22,17 +23,43 @@ class Report(
     /** Folders that are empty, or will be once the junk inside them is gone. Children come before parents. */
     val emptyDirs: List<File>,
     val fileAccess: Boolean,
+    /** Cache of each installed app (empty without usage access), biggest first. */
+    val appCaches: List<AppCache> = emptyList(),
 )
 
 class Outcome(val freed: Long, val removed: Int)
+
+/** The latest scan, shared with the Review screen (same process). [dirty] tells the main screen to scan again. */
+object ReviewStore {
+    @Volatile
+    var report: Report? = null
+
+    @Volatile
+    private var dirty = false
+
+    fun markDirty() {
+        dirty = true
+    }
+
+    fun consumeDirty(): Boolean {
+        val d = dirty
+        dirty = false
+        return d
+    }
+}
 
 /**
  * Cache of every installed app, without root and without any special permission.
  * Android lets an app "allocate" disk space; to satisfy a big allocation the system itself deletes
  * other apps' cache first (StorageManager.allocateBytes, API 26+). The allocation is dropped
  * immediately afterwards. The system decides what goes, so only real cache is ever touched.
+ *
+ * Limit: the system keeps each app's cache up to a quota (a share of the storage) and only gives up the
+ * part above it, so on a phone that is not nearly full this frees little or nothing. When that happens,
+ * [CacheClear] opens Android's own "clear cached data" prompt, which clears everything after one tap.
  */
 object SysCache {
+    private const val TAG = "LiteClean"
     private const val SAFETY = 64L * 1024 * 1024
     private const val MIN_GAIN = 16L * 1024 * 1024
 
@@ -43,7 +70,8 @@ object SysCache {
         if (!supported()) return 0L
         return try {
             estimateImpl(ctx)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "estimate failed: $e")
             0L
         }
     }
@@ -53,8 +81,24 @@ object SysCache {
         if (!supported()) return 0L
         return try {
             trimImpl(ctx)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "trim failed: $e")
             0L
+        }
+    }
+
+    /** [trim], but gives up waiting after [ms]; the system call can run long and often frees nothing. */
+    fun trimWithin(ctx: Context, ms: Long): Long {
+        var got = 0L
+        val t = Thread { got = trim(ctx) }
+        t.isDaemon = true
+        t.start()
+        t.join(ms)
+        return if (t.isAlive) {
+            Log.w(TAG, "trim still running after ${ms}ms, moving on")
+            0L
+        } else {
+            got
         }
     }
 
@@ -124,6 +168,15 @@ object Scanner {
             val pkgs = installedPackages(ctx)
             walk(root, 0, St(System.currentTimeMillis(), cancel, progress), pkgs, items, empties)
         }
+        // Apps the user unticked or protected are never offered, neither their system cache nor their cache folder.
+        val protectedApps = Prefs(ctx).cacheProtected
+        items.removeAll { it.kind == Kind.CACHEDIR && it.file.parentFile?.name in protectedApps }
+        // The Ignore list: things the user asked never to see again.
+        val ignored = Prefs(ctx).ignored
+        if (ignored.isNotEmpty()) {
+            items.removeAll { it.file.path in ignored }
+            empties.removeAll { it.path in ignored }
+        }
         val bytes = HashMap<Kind, Long>()
         val counts = HashMap<Kind, Int>()
         for (f in items) {
@@ -131,12 +184,22 @@ object Scanner {
             counts[f.kind] = (counts[f.kind] ?: 0) + 1
         }
         if (empties.isNotEmpty()) counts[Kind.EMPTY] = empties.size
-        val sys = SysCache.estimate(ctx)
-        if (sys > 0L) {
-            bytes[Kind.SYSCACHE] = sys
-            counts[Kind.SYSCACHE] = 1
+        // Real per-app numbers when usage access is on; otherwise the system's own (often smaller) estimate.
+        val caches = Apps.caches(ctx)
+        // What will really be cleaned: apps the user unticked or protected are not counted.
+        val cleanable = caches.filter { it.pkg !in protectedApps }
+        if (caches.isNotEmpty()) {
+            bytes[Kind.SYSCACHE] = cleanable.sumOf { it.bytes }
+            counts[Kind.SYSCACHE] = cleanable.size
+        } else {
+            val sys = SysCache.estimate(ctx)
+            if (sys > 0L) {
+                bytes[Kind.SYSCACHE] = sys
+                counts[Kind.SYSCACHE] = 1
+            }
         }
-        return Report(bytes, counts, items, empties, access)
+        Log.i("LiteClean", "scan: access=$access apps=${caches.size} sysBytes=${bytes[Kind.SYSCACHE] ?: 0L} items=${items.size}")
+        return Report(bytes, counts, items, empties, access, caches)
     }
 
     private fun installedPackages(ctx: Context): Set<String> = try {
@@ -228,8 +291,10 @@ object Scanner {
                 val dk = Rules.dirKind(name)
                 if (dk != null) {
                     val size = Fs.treeSize(k, intArrayOf(200_000))
-                    items.add(Found(dk, k, size))
-                    if (dk.safe) st.bytes += size
+                    if (size > 0L) {
+                        items.add(Found(dk, k, size))
+                        if (dk.safe) st.bytes += size
+                    }
                     st.tick()
                     continue
                 }
@@ -261,8 +326,11 @@ object Engine {
     fun clean(ctx: Context, rep: Report, kinds: Set<Kind>): Outcome {
         val freed = LongArray(1)
         var removed = 0
+        // Apps the user unticked on the App cache screen keep their cache, whichever way cleaning started.
+        val skip = Prefs(ctx).cacheProtected
         for (f in rep.items) {
             if (f.kind !in kinds) continue
+            if (f.kind == Kind.CACHEDIR && f.file.parentFile?.name in skip) continue
             if (f.file.isDirectory) {
                 Fs.deleteTree(f.file, freed)
                 if (!f.file.exists()) removed++
@@ -280,8 +348,37 @@ object Engine {
         }
         var total = freed[0]
         total += Fs.clearOwnCache(ctx)
-        if (Kind.SYSCACHE in kinds) total += SysCache.trim(ctx)
+        // The quick system trim only helps on a nearly full phone and can spend ten seconds on nothing. It is
+        // skipped when Auto-clean will do the real work, and cut off after a few seconds otherwise.
+        // The system trim cannot skip single apps, so it is not used while some app is unticked.
+        if (Kind.SYSCACHE in kinds && skip.isEmpty() && !CacheBot.enabled(ctx)) total += SysCache.trimWithin(ctx, 3500L)
         return Outcome(total, removed)
+    }
+
+    /**
+     * Cleans exactly what was ticked on a Review screen: [items] from a scan and, for the empty-folders list,
+     * [dirs]. Ignored paths are skipped again here, so nothing the user protected can go by a race.
+     */
+    fun cleanItems(ctx: Context, items: List<Found>, dirs: List<File>): Outcome {
+        val freed = LongArray(1)
+        var removed = 0
+        val ignored = Prefs(ctx).ignored
+        for (f in items) {
+            if (f.file.path in ignored) continue
+            if (f.file.isDirectory) {
+                Fs.deleteTree(f.file, freed)
+                if (!f.file.exists()) removed++
+            } else {
+                val len = f.file.length()
+                if (f.file.delete()) {
+                    freed[0] += len
+                    removed++
+                }
+            }
+        }
+        // File.delete() on a folder only works when it is empty, so a folder that still has content is safe.
+        for (d in dirs) if (d.path !in ignored && d.delete()) removed++
+        return Outcome(freed[0], removed)
     }
 
     /** Scan and clean everything that is safe. Used by auto-clean and the Quick Settings tile. */

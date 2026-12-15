@@ -13,4 +13,17 @@
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:windowBackground">@drawable/bg_dialog</item>
     </style>
+
+    <!-- Light variant: Theme.apply() picks it when the light look is active. -->
+    <style name="Theme.LiteClean.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:alertDialogTheme">@style/Theme.LiteClean.Light.Dialog</item>
+    </style>
+
+    <style name="Theme.LiteClean.Light.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
 </resources>
