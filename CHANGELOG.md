@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Fixed the About line and the file-access message, which still said the app has no internet permission. They now say that the internet is used only for the optional update check and nothing from the phone is sent.
+
 ## 1.3.0
 
 Updates and support, like LiteDocs and LiteQR.

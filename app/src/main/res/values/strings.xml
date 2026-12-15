@@ -61,7 +61,7 @@
     <string name="last_fmt">Last clean: %1$s freed · %2$s</string>
 
     <string name="access_title">Allow file access</string>
-    <string name="access_msg">To find temporary files, thumbnails and big files in your storage, LiteClean needs file access. Nothing is sent anywhere: the app has no internet permission.</string>
+    <string name="access_msg">To find temporary files, thumbnails and big files in your storage, LiteClean needs file access. Nothing from your phone is sent anywhere: the only internet use is the optional update check.</string>
     <string name="allow">Allow</string>
 
     <string name="freed_fmt">Freed %1$s</string>
@@ -120,7 +120,7 @@
     <string name="set_playful_sub">Cards spring back when touched</string>
     <string name="set_motif">Star dots</string>
     <string name="set_motif_sub">Faint dots behind the hero</string>
-    <string name="about_sub">No internet permission. Nothing leaves your phone.</string>
+    <string name="about_sub">Internet only for update checks. Nothing from your phone is sent.</string>
     <string name="hdr_safe">Safe mode</string>
     <plurals name="found_fmt">
         <item quantity="one">%1$d group · %2$s</item>

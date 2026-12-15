@@ -60,7 +60,7 @@
     <string name="last_fmt">آخرین پاکسازی: %1$s آزاد شد · %2$s</string>
 
     <string name="access_title">دسترسی به فایل‌ها</string>
-    <string name="access_msg">برای پیدا کردن فایل‌های موقت، بندانگشتی‌ها و فایل‌های حجیم، LiteClean به دسترسی فایل نیاز دارد. هیچ چیزی به جایی فرستاده نمی‌شود: برنامه مجوز اینترنت ندارد.</string>
+    <string name="access_msg">برای پیدا کردن فایل‌های موقت، بندانگشتی‌ها و فایل‌های حجیم، LiteClean به دسترسی فایل نیاز دارد. هیچ چیزی از گوشی به جایی فرستاده نمی‌شود؛ اینترنت فقط برای بررسی اختیاری آپدیت استفاده می‌شود.</string>
     <string name="allow">اجازه</string>
 
     <string name="freed_fmt">%1$s آزاد شد</string>
@@ -119,7 +119,7 @@
     <string name="set_playful_sub">کارت‌ها با لمس فنری برمی‌گردند</string>
     <string name="set_motif">نقطه‌های ستاره‌ای</string>
     <string name="set_motif_sub">نقطه‌های محو پشت کارت اصلی</string>
-    <string name="about_sub">مجوز اینترنت ندارد. هیچ چیز از گوشی بیرون نمی‌رود.</string>
+    <string name="about_sub">اینترنت فقط برای بررسی آپدیت است. هیچ چیز از گوشی فرستاده نمی‌شود.</string>
     <string name="hdr_safe">حالت امن</string>
     <plurals name="found_fmt">
         <item quantity="one">%1$d گروه · %2$s</item>
